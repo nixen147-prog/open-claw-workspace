@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#000" />
+  <rect x="20" y="20" width="760" height="960" fill="none" stroke="#00ffff" stroke-width="2" />
+  
+  <g transform="translate(100, 900) scale(1, -1)">
+    <!-- Base -->
+    <rect x="0" y="0" width="600" height="5" fill="#00ffff" />
+    
+    <!-- Elevation Skeleton -->
+    <rect x="150" y="5" width="300" height="{total_h * 5}" fill="none" stroke="#00ffff" stroke-width="1.5" />
+    
+    <!-- Floor Lines -->
+    <line x1="150" y1="{i * h * 5}" x2="450" y2="{i * h * 5}" stroke="#00ffff" stroke-width="0.5" stroke-opacity="0.5" />
+  </g>
+  
+  <text x="400" y="60" fill="#00ffff" font-family="monospace" font-size="24" text-anchor="middle" font-weight="bold">ELEVATION: {name.upper()}</text>
+  <text x="400" y="85" fill="#ffffff" font-family="monospace" font-size="12" text-anchor="middle">TOTAL HEIGHT: {total_h}m | LEVELS: {levels}</text>
+</svg>

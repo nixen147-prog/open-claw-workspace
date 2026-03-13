@@ -1,0 +1,13 @@
+{
+  "name": "Empire State Building",
+  "type": "OFFICE/OBSERVATORY",
+  "levels": 102,
+  "level_height": 3.73,
+  "width": 60,
+  "depth": 40,
+  "material": "STEEL/LIMESTONE",
+  "metadata": {
+    "agent": "JULES_v2.5",
+    "date": "2026.03.13"
+  }
+}

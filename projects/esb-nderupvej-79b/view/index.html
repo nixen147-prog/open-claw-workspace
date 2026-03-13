@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jules Site 3D: Esbonderupvej 79b</title>
+    <style>
+        body { margin: 0; background: #000; color: #00ffff; font-family: monospace; overflow: hidden; }
+        #ui { position: absolute; top: 20px; left: 20px; width: 300px; background: rgba(0,255,255,0.1); border: 1px solid #00ffff; padding: 15px; pointer-events: none; }
+        #ui h1 { font-size: 18px; margin-top: 0; }
+        .stat { font-size: 12px; margin-bottom: 5px; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h1>ESBONDERUPVEJ 79B</h1>
+        <div class="stat">TOTAL BUILDINGS: 4</div>
+        <div class="stat">SITE AREA: 4,605 m²</div>
+        <hr style="border-color: #00ffff">
+        <div class="stat">[1] Main Residence (1925)</div><div class="stat">[2] Industrial Workshop (1954)</div><div class="stat">[3] Barn/Storage (1927)</div><div class="stat">[4] Garage/Machine House (1962)</div>
+        <p style="font-size: 10px; margin-top: 20px;">[3D ACTIVE: Gemini/Jules Engine]</p>
+    </div>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        const gridHelper = new THREE.GridHelper(500, 50, 0x00ffff, 0x111111);
+        scene.add(gridHelper);
+
+        const structures = [{"label": "Main Residence", "year": "1925", "levels": 2, "level_height": 3.2, "width": 15, "depth": 12, "pos_x": 50, "pos_y": 50}, {"label": "Industrial Workshop", "year": "1954", "levels": 1, "level_height": 5.0, "width": 40, "depth": 15, "pos_x": 100, "pos_y": 150}, {"label": "Barn/Storage", "year": "1927", "levels": 1, "level_height": 4.5, "width": 15, "depth": 8, "pos_x": 200, "pos_y": 50}, {"label": "Garage/Machine House", "year": "1962", "levels": 1, "level_height": 3.5, "width": 15, "depth": 10, "pos_x": 250, "pos_y": 50}];
+        
+        structures.forEach((s, i) => {
+            const totalH = s.levels * s.level_height;
+            const geometry = new THREE.BoxGeometry(s.width, totalH, s.depth);
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x00ffff, 
+                wireframe: true, 
+                transparent: true, 
+                opacity: 0.6 
+            });
+            const mesh = new THREE.Mesh(geometry, material);
+            
+            // Adjust coordinates to fit our scene scale
+            mesh.position.set(s.pos_x - 250, totalH/2, s.pos_y - 200);
+            scene.add(mesh);
+
+            // Add inner solid floor blocks
+            const solidGeo = new THREE.BoxGeometry(s.width, totalH, s.depth);
+            const solidMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.05 });
+            const solidMesh = new THREE.Mesh(solidGeo, solidMat);
+            solidMesh.position.copy(mesh.position);
+            scene.add(solidMesh);
+        });
+
+        camera.position.set(200, 150, 200);
+        controls.update();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

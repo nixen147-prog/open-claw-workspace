@@ -1,0 +1,50 @@
+{
+  "name": "Esbonderupvej 79b",
+  "type": "SITE_COMPLEX",
+  "structures": [
+    {
+      "label": "Main Residence",
+      "year": "1925",
+      "levels": 2,
+      "level_height": 3.2,
+      "width": 15,
+      "depth": 12,
+      "pos_x": 50,
+      "pos_y": 50
+    },
+    {
+      "label": "Industrial Workshop",
+      "year": "1954",
+      "levels": 1,
+      "level_height": 5.0,
+      "width": 40,
+      "depth": 15,
+      "pos_x": 100,
+      "pos_y": 150
+    },
+    {
+      "label": "Barn/Storage",
+      "year": "1927",
+      "levels": 1,
+      "level_height": 4.5,
+      "width": 15,
+      "depth": 8,
+      "pos_x": 200,
+      "pos_y": 50
+    },
+    {
+      "label": "Garage/Machine House",
+      "year": "1962",
+      "levels": 1,
+      "level_height": 3.5,
+      "width": 15,
+      "depth": 10,
+      "pos_x": 250,
+      "pos_y": 50
+    }
+  ],
+  "metadata": {
+    "agent": "JULES_v2.6",
+    "date": "2026.03.13"
+  }
+}

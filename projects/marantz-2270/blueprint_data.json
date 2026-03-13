@@ -1,0 +1,16 @@
+{
+  "type": "RECEIVER",
+  "components": [
+    {"label": "SIGNAL_METER", "x": 60, "y": 180, "w": 60, "h": 50, "type": "display", "description": "Signal Strength Meter"},
+    {"label": "TUNING_METER", "x": 130, "y": 180, "w": 60, "h": 50, "type": "display", "description": "FM Center-Tuning Meter"},
+    {"label": "DIAL_SCALE", "x": 200, "y": 180, "w": 300, "h": 60, "type": "display", "description": "Blue-Illuminated AM/FM Tuning Scale"},
+    {"label": "GYRO_TOUCH", "x": 520, "y": 200, "w": 80, "h": 40, "type": "knob", "description": "Iconic Marantz Gyro-Touch Tuning Flywheel"},
+    {"label": "SELECTOR", "x": 50, "y": 380, "w": 40, "h": 40, "type": "knob", "description": "Input Source Selector (Phono/FM/AM/Aux)"},
+    {"label": "BASS_CTRL", "x": 120, "y": 380, "w": 30, "h": 30, "type": "knob", "description": "Low-Frequency Tone Adjustment"},
+    {"label": "MID_CTRL", "x": 160, "y": 380, "w": 30, "h": 30, "type": "knob", "description": "Mid-Frequency Tone Adjustment"},
+    {"label": "TREBLE_CTRL", "x": 200, "y": 380, "w": 30, "h": 30, "type": "knob", "description": "High-Frequency Tone Adjustment"},
+    {"label": "BALANCE", "x": 260, "y": 380, "w": 40, "h": 40, "type": "knob", "description": "L/R Channel Balance Control"},
+    {"label": "VOLUME", "x": 350, "y": 380, "w": 60, "h": 60, "type": "knob", "description": "Master Gain Control"},
+    {"label": "BTN_ARRAY", "x": 450, "y": 380, "w": 150, "h": 40, "type": "box", "description": "Function Push-Buttons (Tape Mon, Mono, Loudness, Filters)"}
+  ]
+}

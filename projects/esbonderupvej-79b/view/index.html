@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jules 3D: {name}</title>
+    <style>
+        body { margin: 0; background: #000; color: #00ffff; font-family: monospace; overflow: hidden; }
+        #info { position: absolute; top: 10px; width: 100%; text-align: center; pointer-events: none; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h1>{name.upper()}</h1>
+        <p>LEVELS: {levels} | TOTAL HEIGHT: {total_h}m | DATA: {data["material"]}</p>
+        <p>[LMB: Rotate | RMB: Pan | Scroll: Zoom]</p>
+    </div>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x000000);
+        
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        
+        // Grid Helper
+        const gridHelper = new THREE.GridHelper(100, 20, 0x00ffff, 0x222222);
+        scene.add(gridHelper);
+
+        // Building Procedural Generation
+        const geometry = new THREE.BoxGeometry({w}, {total_h}, {d});
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x00ffff, 
+            wireframe: true,
+            transparent: true,
+            opacity: 0.5
+        });
+        
+        const building = new THREE.Mesh(geometry, material);
+        building.position.y = {total_h/2};
+        scene.add(building);
+
+        // Floor Dividers
+        for (let i = 0; i < {levels}; i++) {
+            const floorGeo = new THREE.BoxGeometry({w}, 0.1, {d});
+            const floorMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.2 });
+            const floor = new THREE.Mesh(floorGeo, floorMat);
+            floor.position.y = i * {h};
+            scene.add(floor);
+        }
+
+        camera.position.set(60, 60, 60);
+        controls.update();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

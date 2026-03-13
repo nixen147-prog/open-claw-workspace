@@ -1,0 +1,13 @@
+{
+  "name": "Svalbard Seed Vault",
+  "type": "SECURE_BUNKER",
+  "levels": 1,
+  "level_height": 6,
+  "width": 100,
+  "depth": 146,
+  "material": "REINFORCED_CONCRETE/STEEL",
+  "metadata": {
+    "agent": "JULES_v2.5",
+    "date": "2026.03.13"
+  }
+}

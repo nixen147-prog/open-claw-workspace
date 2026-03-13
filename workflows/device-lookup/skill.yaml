@@ -1,0 +1,32 @@
+name: device-analyzer
+description: Analyze device images, create documentation and SVG blueprints
+version: 1.0.0
+
+triggers:
+  - image_shared
+  - "analyze device"
+
+actions:
+  - name: analyze_image
+    description: Analyze device from image
+    tool: vision/analyze
+    
+  - name: create_project
+    description: Create project folder
+    tool: fs/mkdir
+    
+  - name: generate_svg
+    description: Generate SVG blueprint
+    tool: svg/generate
+    
+  - name: search_docs
+    description: Find manuals and docs
+    tool: web/search
+
+usage: |
+  When user shares a device image:
+  1. Analyze the image to identify device
+  2. Search for specifications and manuals
+  3. Create project in ~/projects/[device-name]/
+  4. Generate SVG blueprint
+  5. Update workspace memory
